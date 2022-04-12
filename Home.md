@@ -6,7 +6,7 @@ Welcome to the Minecraft Sheep Evolution wiki. Follow the links below for detail
 
 # General
 
-* [Mixins]()
+* [Mixins](https://github.com/anyaevostinar/minecraft-sheep-evolution/wiki/Mixins)
 
 ***
 
