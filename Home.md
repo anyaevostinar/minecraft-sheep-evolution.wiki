@@ -18,7 +18,7 @@ Welcome to the Minecraft Sheep Evolution wiki. Follow the links below for detail
 
 * [Overview](Sheep-Overview)
 
-* [Wool]()
+* [Wool](Wool)
 
 ***
 
