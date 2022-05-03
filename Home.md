@@ -8,6 +8,8 @@ Welcome to the Minecraft Sheep Evolution wiki. Follow the links below for detail
 
 * [Mixins](Mixins)
 
+* [Custom Damage Sources](Damage-Sources)
+
 * [ChatExt](Chat-Extension)
 
 ***
