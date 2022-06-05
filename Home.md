@@ -20,6 +20,10 @@ Welcome to the Minecraft Sheep Evolution wiki. Follow the links below for detail
 
 * [Wool](Wool)
 
+* [Temperature](Temperature)
+
+* [Sheep-Tree Interaction](Sheep-Tree)
+
 ***
 
 # Trees
