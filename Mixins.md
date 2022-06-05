@@ -2,4 +2,12 @@ If you are new to mixins, ignore this page and go straight to the [Mixin wiki](h
 
 ***
 
+# Accessor Files and Casting
+
+You may notice that this mod has many files whose names end in "Access", such as EvolvingSheepAccess, etc. The reason these files exist is that mixins cannot call the methods of other mixins, even if the methods are public. The reason for this lack of functionality is that (as stated in the official mixin wiki) there would be too much danger to the integrity of the file structure given the offsetting compile changes. However, there are many times when methods in one mixin are vital to the function of another. The solution is to register those desired methods in an interface so that other mixins may call a method that they are led to believe is pre-compiled. To actually call these methods, though, the second mixin has to cast whatever the original object is to an instance of its accessor file:  for example, in SheepWoolRenderer, the `getWool` method of EvolvingSheepEntity is required to determine the wool size. To do so, we cast it as follows - ((EvolvingSheepAccess)sheepEntity).getWool()
+
+The other reason for an accessor file is to make private methods public to other files. ModelLayerAccess is the only current example of this functionality in our mod. Unlike the other version, this kind of accessor file is actually a mixin, while both the origin and the subject file should not be mixins. In this type of accessor, the @Invoker tag is used to invoke a given method from the target file, effectively making it public.
+
 # Capturing Local Variables
+
+Local variable capture is a mixin feature that currently has no documentation on the official wiki. However, it is a functional piece of the architecture, and can be used as follows. Just like injections, the @Inject tag must be used in the line above your code, but more tags are required than just the method and the location of injection. It is best to look at the EntityModelsExt file for a clear example; these tags are remap (which should be false), and locals (which should be set to LocalCapture.CAPTURE_FAILSOFT or ....CAPTURE_FAILHARD - probably use the former for safety). Notably, within the @At tag, value should be set to "INVOKE", and the target should be the assembly id of the local variable to be captured, with ordinal specifying which instance of the assembly id in particular to target (if there are multiple).
